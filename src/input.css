@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
+  body { @apply font-sans text-ink antialiased bg-white; -webkit-tap-highlight-color: transparent; }
+  /* 16px inputs stop iOS Safari zooming on focus */
+  input, select, textarea { font-size: 16px; -webkit-appearance: none; appearance: none; }
+}
+
+@layer components {
+  .ico { @apply h-5 w-5 shrink-0 fill-none stroke-current; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .btn { @apply inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-xl border-2 border-transparent px-7 text-[15px] font-bold transition active:scale-[.98]; }
+  .btn-brand { @apply bg-brand text-ink shadow-[0_8px_20px_-8px_rgba(245,197,24,.8)] hover:bg-[#ffd43b]; }
+  .btn-dark { @apply bg-ink text-white hover:bg-neutral-800; }
+  .btn-outline { @apply border-ink text-ink hover:bg-ink hover:text-white; }
+  .eyebrow { @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-ink before:h-0.5 before:w-6 before:bg-brand before:content-['']; }
+  .field { @apply min-h-[52px] w-full rounded-xl border-[1.5px] border-line bg-paper px-3.5 py-3 transition focus:border-ink focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/30; }
+  .h2 { @apply mt-3 mb-3.5 text-[clamp(1.9rem,4.4vw,3rem)] font-black leading-[1.08] tracking-tighter; }
+}
+
+@layer utilities {
+  .grid-bg {
+    background-image: linear-gradient(rgba(0,0,0,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    -webkit-mask-image: linear-gradient(#000 65%, transparent);
+    mask-image: linear-gradient(#000 65%, transparent);
+  }
+  .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s, transform .7s; }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+}
